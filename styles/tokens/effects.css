@@ -1,0 +1,45 @@
+
+:root{
+  --bevel-up:inset 1px 1px 0 rgba(255,255,255,.7), inset -1px -1px 0 rgba(29,36,44,.14);
+  --bevel-down:inset 1px 1px 0 rgba(29,36,44,.18), inset -1px -1px 0 rgba(255,255,255,.5);
+  --bevel-field:inset 1px 1px 0 rgba(29,36,44,.08);
+
+  --shadow-raised:2px 2px 0 0 color-mix(in srgb, var(--ink) 18%, transparent);
+  --shadow-window:4px 4px 0 0 color-mix(in srgb, var(--ink) 16%, transparent);
+  --shadow-modal:6px 6px 0 0 color-mix(in srgb, var(--ink) 22%, transparent);
+
+  --dither-img:repeating-conic-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 0% 25%, transparent 0% 50%);
+  --dither-strong-img:repeating-conic-gradient(color-mix(in srgb, var(--ink) 28%, transparent) 0% 25%, transparent 0% 50%);
+  --dither-size:4px 4px;
+  --dither:var(--dither-img) 0 0 / var(--dither-size);
+  --dither-strong:var(--dither-strong-img) 0 0 / var(--dither-size);
+  --scanlines:repeating-linear-gradient(0deg, color-mix(in srgb, var(--ink) 6%, transparent) 0 1px, transparent 1px 3px);
+
+  --focus-outline:2px dotted var(--focus-ring);
+  --focus-offset:2px;
+
+  --dur-1:0ms;
+  --dur-2:120ms;
+  --dur-3:200ms;
+  --dur-out:140ms;
+  --dur-vu:900ms;
+  --ease-steps:steps(2, end);
+  --ease-out:cubic-bezier(.2,.9,.3,1);
+  --ease-in:cubic-bezier(.5,0,.9,.4);
+}
+
+html[data-theme="dark"]{
+  --bevel-up:inset 1px 1px 0 rgba(255,255,255,.10), inset -1px -1px 0 rgba(0,0,0,.45);
+  --bevel-down:inset 1px 1px 0 rgba(0,0,0,.5), inset -1px -1px 0 rgba(255,255,255,.08);
+  --bevel-field:inset 1px 1px 0 rgba(0,0,0,.4);
+
+  --shadow-raised:2px 2px 0 0 rgba(0,0,0,.5);
+  --shadow-window:4px 4px 0 0 rgba(0,0,0,.55);
+  --shadow-modal:6px 6px 0 0 rgba(0,0,0,.65);
+
+  --dither-img:repeating-conic-gradient(rgba(233,236,239,.10) 0% 25%, transparent 0% 50%);
+  --dither-strong-img:repeating-conic-gradient(rgba(233,236,239,.20) 0% 25%, transparent 0% 50%);
+  --dither:var(--dither-img) 0 0 / var(--dither-size);
+  --dither-strong:var(--dither-strong-img) 0 0 / var(--dither-size);
+  --scanlines:repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px);
+}

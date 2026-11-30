@@ -1,0 +1,113 @@
+
+:root{
+  --gray-0:#FFFFFF;
+  --gray-1:#F7F6F1;
+  --gray-2:#ECEAE2;
+  --gray-3:#DDDACE;
+  --gray-desktop:#E7E5DD;
+
+  --ink:#1D242C;
+  --ink-2:#5C6672;
+  --ink-3:#8B94A0;
+
+  --teal:#0B7268;
+  --teal-hover:#085A52;
+  --teal-wash:#E3EFED;
+  --on-teal:#FFFFFF;
+
+  --navy:#27337F;
+  --navy-wash:#E6E9F6;
+  --on-navy:#FFFFFF;
+
+  --amber:#8F5A00;
+  --amber-wash:#F6ECD9;
+  --red:#B3261E;
+  --red-wash:#F8E5E3;
+  --green:#37702F;
+  --green-wash:#E5F0E1;
+
+  --surface-desktop:var(--gray-desktop);
+  --surface-window:var(--gray-1);
+  --surface-chrome:var(--gray-2);
+  --surface-field:var(--gray-0);
+  --surface-logo:#FFFFFF;
+  --surface-raised:var(--gray-1);
+
+  --text-body:var(--ink);
+  --text-muted:var(--ink-2);
+  --text-disabled:var(--ink-3);
+  --text-link:var(--teal);
+  --text-link-hover:var(--teal-hover);
+
+  --border-strong:var(--ink);
+  --border-frame:#A8A395;
+  --border-soft:#C9C6BA;
+  --border-field:var(--ink);
+
+  --accent:var(--teal);
+  --on-accent:var(--on-teal);
+  --accent-hover:var(--teal-hover);
+  --select-bg:var(--navy);
+  --select-text:var(--on-navy);
+  --focus-ring:var(--ink);
+
+  --titlebar-bg:var(--ink);
+  --titlebar-text:#F7F6F1;
+  --titlebar-accent-bg:var(--navy);
+  --titlebar-inactive-bg:var(--gray-3);
+  --titlebar-inactive-text:var(--ink-2);
+
+  --status-warn:var(--amber);
+  --status-warn-wash:var(--amber-wash);
+  --status-danger:var(--red);
+  --status-danger-wash:var(--red-wash);
+  --status-ok:var(--green);
+  --status-ok-wash:var(--green-wash);
+
+  color-scheme:light;
+}
+
+html[data-theme="dark"]{
+  --gray-0:#12151A;
+  --gray-1:#1E232B;
+  --gray-2:#262C35;
+  --gray-3:#313947;
+  --gray-desktop:#15181D;
+
+  --ink:#E9ECEF;
+  --ink-2:#9AA4B0;
+  --ink-3:#657080;
+
+  --teal:#3BC9BA;
+  --teal-hover:#63DACD;
+  --teal-wash:#12332F;
+  --on-teal:#06251F;
+
+  --navy:#4A5BC4;
+  --navy-wash:#1D2340;
+  --on-navy:#FFFFFF;
+
+  --amber:#E3A648;
+  --amber-wash:#332812;
+  --red:#EF7B71;
+  --red-wash:#3A1815;
+  --green:#7CBF6B;
+  --green-wash:#1B2E16;
+
+  --surface-field:var(--gray-0);
+  --surface-logo:#E6E9ED;
+  --border-frame:#4E5A68;
+  --border-soft:#3C4550;
+  --border-strong:#9AA4B0;
+  --border-field:#7E8894;
+
+  --titlebar-bg:#0C0E12;
+  --titlebar-text:#E9ECEF;
+  --titlebar-accent-bg:#333F8F;
+  --titlebar-inactive-bg:var(--gray-3);
+  --titlebar-inactive-text:var(--ink-2);
+
+  --focus-ring:var(--teal);
+
+  color-scheme:dark;
+}

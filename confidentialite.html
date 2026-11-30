@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Confidentialité — Opn Contact</title>
+<meta name="description" content="Ce qu'Opn Contact fait de tes données : elles restent sur ton appareil. Ce qui sort, quand, et ce que voient les relais.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Confidentialité — Opn Contact">
+<meta property="og:description" content="Tes données restent sur ton appareil : il n'existe aucun serveur Opn Contact. Ce qui sort, quand, et ce que voient les relais.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" id="metaTheme" content="#F7F6F1">
+<link rel="icon" href="assets/logo/piste-a-reseau.svg">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles/tokens/fonts.css">
+<link rel="stylesheet" href="styles/tokens/colors.css">
+<link rel="stylesheet" href="styles/tokens/typography.css">
+<link rel="stylesheet" href="styles/tokens/spacing.css">
+<link rel="stylesheet" href="styles/tokens/effects.css">
+<link rel="stylesheet" href="styles/tokens/base.css">
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="dw">
+
+<header class="dh">
+  <a class="dh-back" href="./">← Opn Contact</a>
+  <h1>Confidentialité</h1>
+  <a class="dh-sib" href="aide.html">Aide</a>
+</header>
+
+<main id="main" class="dp" tabindex="-1">
+
+<p class="lede">Tes données restent sur ton appareil. Opn Contact n'a aucun
+serveur, donc il n'existe nulle part où elles pourraient partir.</p>
+
+<p class="drev">Page revue le 25 novembre 2026.</p>
+
+<h2 id="enregistre">Ce qui est enregistré, et où</h2>
+
+<p>Tout est stocké par ton navigateur, sur l'appareil que tu utilises, comme
+un fichier sur ton disque. Personne d'autre n'y a accès.</p>
+
+<ul class="dl">
+  <li><b>Tes pistes et tes contacts</b> : noms, adresses, notes.</li>
+  <li><b>Ton suivi</b> : statuts, prochaines actions, historique, journal.
+      C'est la partie privée, et elle ne sort jamais dans un partage.</li>
+  <li><b>Ton profil</b> : nom, formation, adresse e-mail, modèles de messages,
+      CV et lettres que tu déposes.</li>
+  <li><b>Tes réglages</b> : thème, appareils reliés, relais choisis.</li>
+</ul>
+
+<p>Si tu actives la protection, ce qui est sensible est chiffré <em>sur
+l'appareil</em>, et la clé ne le quitte jamais.</p>
+
+<h2 id="ce-qui-sort">Ce qui sort, et seulement quand tu le demandes</h2>
+
+<p>Rien ne part sans un geste de ta part. Quatre gestes font sortir des
+données, et tu les déclenches tous les quatre.</p>
+
+<ul class="dl">
+  <li><b>Un fichier <code>.oc</code></b> : tu l'enregistres, tu le donnes à
+      qui tu veux. Il ne transite par personne.</li>
+  <li><b>Un QR code</b> : d'un écran à l'autre, sans aucun réseau. Quand il
+      y a beaucoup de pistes, le QR peut porter un code de rendez-vous : les
+      fiches passent alors de pair à pair, chiffrées, par les relais décrits
+      plus bas.</li>
+  <li><b>Un texte</b> : le même contenu qu'un fichier, que tu colles toi-même
+      dans la conversation de ton choix.</li>
+  <li><b>La synchronisation entre tes propres appareils</b> : de pair à pair,
+      chiffré. Là, tout circule, y compris le privé, parce que ce sont tes
+      appareils.</li>
+</ul>
+
+<p>Dans un partage, seules les pistes et leurs contacts circulent. Si tu as
+déclaré être passé par une entreprise (« J'y suis passé »), ton prénom voyage
+avec cette piste : c'est la seule information qui nomme quelqu'un, et
+seulement si tu la déclares.</p>
+
+<p>Écrire un e-mail ouvre <b>ton</b> logiciel de courrier avec le message
+prêt. Opn Contact n'envoie rien et ne voit pas ce que tu envoies.
+« Depuis mes e-mails » te donne une consigne à copier dans l'assistant de
+ton choix : l'app ne l'envoie nulle part, elle lit seulement la réponse que
+tu recolles.</p>
+
+<h2 id="appel-exterieur">Le seul appel extérieur que l'app fait pour toi</h2>
+
+<p>Quand tu saisis une adresse dans une fiche, l'app demande ses coordonnées
+géographiques à <b>Nominatim</b>, le service d'adresses d'OpenStreetMap. Ce
+service reçoit l'adresse que tu as tapée, et rien d'autre : ni ton nom, ni tes
+pistes, ni un identifiant. Si tu ne saisis pas d'adresse, cet appel n'a jamais
+lieu. Hors ligne, il échoue sans conséquence.</p>
+
+<p>Les liens (itinéraire, agenda, LinkedIn, ton logiciel de courrier)
+n'ouvrent un autre service que si tu les touches.</p>
+
+<p>Ces deux pages ne se connectent à aucun service extérieur. Elles ne
+chargent que leur propre feuille de style et leurs polices, depuis le même
+serveur qu'elles. Leur politique de sécurité (Content-Security-Policy)
+interdit tout le reste, et elle est visible dans leur code source.</p>
+
+<h2 id="relais">Ce que voient les relais</h2>
+
+<p>Pour que deux appareils se trouvent, la synchronisation et le rendez-vous
+d'un QR passent par des <b>relais publics</b>, des serveurs du réseau Nostr
+tenus par des tiers. Ils servent à ce que deux appareils se trouvent, au
+moment où ils se parlent. Voici précisément ce qu'ils voient :</p>
+
+<ul class="dl">
+  <li><b>Ils ne peuvent pas lire ce qui passe.</b> Le contenu est chiffré
+      entre les deux appareils.</li>
+  <li><b>Ils ne savent pas de quoi il s'agit.</b> Le nom du salon est une
+      empreinte, pas ta phrase de liaison ni ton code de rendez-vous.</li>
+  <li><b>Ils voient qu'une connexion a lieu</b>, et depuis quelle adresse IP,
+      comme n'importe quel site que tu visites.</li>
+</ul>
+
+<p>Tu peux les remplacer par les tiens : le champ se trouve dans « Connexion
+avancée », au moment de relier tes appareils. Tu peux aussi t'en passer
+complètement, puisque le fichier <code>.oc</code> et le QR code font le même
+travail sans réseau.</p>
+
+<h2 id="jamais">Ce qu'Opn Contact ne fera jamais</h2>
+
+<ul class="dl">
+  <li>Aucun compte, aucun serveur, aucune analytique, aucun traçage.</li>
+  <li>Aucune publicité, aucune revente ni exploitation de tes données.</li>
+  <li>Ton suivi privé ne sort jamais dans un partage avec ton groupe.</li>
+  <li>Aucune donnée écrasée sans un aperçu avant et la possibilité d'annuler.</li>
+  <li>Aucun suivi d'ouverture des e-mails, donc pas de pixel espion.</li>
+</ul>
+
+<p class="note">Ces règles sont vérifiées automatiquement : des tests
+contrôlent que le suivi privé n'entre dans aucun partage. Le code est
+public.</p>
+
+<h2 id="effacer">Tout effacer</h2>
+
+<p>Ce sont tes données, sur ton appareil. Efface le site dans les réglages de
+ton navigateur et il n'en reste rien. Comme il n'existe aucune copie
+ailleurs, tu n'as aucune demande de suppression à adresser à qui que ce soit.
+Pense à télécharger un fichier <code>.oc</code> avant, si tu veux retrouver
+ton suivi plus tard.</p>
+
+<h2 id="etablissement">Pour un établissement</h2>
+
+<p>Opn Contact ne collecte rien et ne reçoit rien : il n'y a ni compte, ni
+serveur, ni sous-traitant. L'outil s'exécute entièrement dans le navigateur de
+l'étudiant, et les données ne quittent son appareil que par un geste qu'il
+fait lui-même. Le code est public, et les tests qui contrôlent ces règles
+peuvent être rejoués par n'importe qui.</p>
+
+<h2 id="poser-une-question">Poser une question</h2>
+
+<p>Opn Contact est un projet ouvert, sans support commercial. Pour une
+question sur cette page, un doute ou une erreur à signaler, ouvre un ticket
+sur le <a href="https://github.com/mahi010110/Opn-Contact/issues">dépôt
+public du projet</a>. Les échanges y sont visibles de tous, et gardent une
+trace.</p>
+
+<p>Depuis l'app, « Signaler un problème » prépare un rapport technique sans
+donnée personnelle, que tu peux joindre à ton message.</p>
+
+</main>
+
+<footer class="df">
+  <p><a href="aide.html">Aide</a> ·
+     <a href="./">Ouvrir Opn Contact</a></p>
+</footer>
+
+</div>
+</body>
+</html>

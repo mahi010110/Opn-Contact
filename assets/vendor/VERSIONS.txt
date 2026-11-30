@@ -1,0 +1,132 @@
+OpenContact — libs vendorisées (aucun CDN, tout chargé localement)
+==================================================================
+
+Chaque lib est copiée ici avec sa licence (LICENSE-*.txt). Empreintes
+SHA-256 consignées pour détecter toute altération : recalcule avec
+`sha256sum <fichier>` et compare. Une empreinte qui change sans mise à
+jour volontaire = fichier modifié → à investiguer.
+
+jsQR.js                    Apache-2.0  sha256 bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859
+qrcode-generator.mjs       MIT   sha256 e4e021710660c0426e4bad9436a96dafa688b50ec7e0c4dbd773ba18108de5b8
+trystero-nostr.min.js      MIT   sha256 aaad9732f999b27a88328a6e8aad3e0b6390d3613f58c1acafa6502146767a23
+
+trystero-nostr.min.js : construit depuis trystero 0.25.3 (npm, alias
+@trystero-p2p/nostr) avec esbuild —
+  entrée : export { joinRoom, selfId, getRelaySockets, defaultRelayUrls }
+           from '@trystero-p2p/nostr';
+  esbuild entree.mjs --bundle --minify --format=esm --target=es2020
+          --legal-comments=eof --outfile=trystero-nostr.min.js
+Les exports getRelaySockets / defaultRelayUrls servent l'état honnête de
+la liaison (incident #14) : l'app sonde les WebSockets des relais au lieu
+de croire la salle sur parole.
+
+DEUX CORRECTIONS appliquées au bundle construit (sha256 d'origine
+1df45817ad892a529b37b012be2b2bbfbceec3284f8e2c6f8ea636dc4622d15a),
+présentes à l'identique dans 0.25.4, la dernière version publiée —
+à réappliquer à chaque mise à jour tant que la bibliothèque les porte.
+
+  LE DÉFAUT. Trystero garde une réserve de 20 offres préparées à
+  l'avance. Une offre de plus de 57 s est « relancée » : annulation
+  (rollback) de l'offre, restartIce(), createOffer({iceRestart:true}).
+  Or annuler la PREMIÈRE offre d'une connexion retire le transport
+  qu'elle avait créé — c'est la norme, Chromium l'applique : l'offre
+  relancée n'a plus AUCUNE section m=. Pas de canal de données, pas
+  d'ICE, pas un candidat : l'autre répond une réponse vide, rien ne
+  peut se relier, et la bibliothèque rapporte « configure TURN
+  servers » — l'écran dit « Vos deux réseaux refusent la liaison
+  directe ». Celui qui attend dans une salle depuis plus d'une minute
+  (ou dont « Mes appareils » a ouvert une salle au démarrage) ne peut
+  donc plus faire une seule offre valable.
+  Mesuré : labo NAT (tests/e2e/labo-nat/), réserves vieillies de 65 s,
+  4 échecs sur 4 — sur deux réseaux ET sur un même réseau ; entre deux
+  vraies machines de la CI, la seule paire tombée l'a été exactement là.
+
+  ① dans la stratégie, l'offre tirée de la réserve :
+     avant  ve=async C=>{let D=await C.getOffer(Date.now()-C.created>Ge);
+     après  ve=async C=>{if(Date.now()-C.created>Ge)throw N("stale pooled offer");let D=await C.getOffer(!1);
+     → une offre périmée est jetée ; le repli que la réserve a déjà
+       (checkout : détruire, puis makeOffer) en fabrique une NEUVE.
+  ② dans la réserve, recycle() (offre restée sans réponse) :
+     avant  …e.setHandlers({connect:Z,close:Z,error:Z}),e.getOffer(!0).then(
+     après  …e.setHandlers({connect:Z,close:Z,error:Z}),Promise.reject(0).then(
+     → elle n'est plus relancée (donc vidée) puis remise en réserve :
+       elle est détruite, par le .catch() déjà en place.
+
+  Après correction, même labo : 6 reliés sur 6 en 0,5 s. Gardé par
+  tests/e2e/e2e-offre-perimee.mjs, qui rejoue aussi le défaut
+  d'origine pour prouver qu'il sait encore échouer.
+
+UN AJOUT, en plus des deux corrections : `relayTopic`, le portage par
+relais (engine/portage.js). Quand deux téléphones se trouvent par les
+relais mais qu'aucun chemin direct ne s'ouvre (NAT d'opérateur, pas de
+TURN), les fiches du rendez-vous passent par ces mêmes relais. La
+bibliothèque sait déjà signer, publier et s'abonner à un sujet — il
+suffisait de le laisser voir, sur les relais qu'elle a déjà ouverts.
+
+  ③ dans le registre des relais (Nn), à la suite de getSockets :
+     avant  …return c?[[r,c]]:[]}))}}
+     après  …return c?[[r,c]]:[]})),clients:()=>we(n)}}
+  ④ avant l'export final :
+     avant  .map(e=>"wss://"+e);export{…,Y as selfId};
+     après  .map(e=>"wss://"+e),ocPortage={clients:()=>Rr.clients(),
+              publish:async(c,t,x)=>c.send(await ps(t,x)),
+              subscribe:(c,t,f)=>(ws(c,t,f),()=>Ps(c,t))};
+            export{…,Y as selfId,ocPortage as relayTopic};
+     → publish signe un événement ÉPHÉMÈRE (kind 20000+, rien n'est
+       stocké) avec la clé de la page, exactement comme les annonces ;
+       subscribe réutilise l'abonnement groupé du relais.
+
+  Gardé par tests/e2e/e2e-liaison.mjs (le NAT d'opérateur reproduit :
+  aucun canal direct, les fiches passent quand même), et mesuré sur
+  les relais publics par tests/e2e/sonde-portage-relais.mjs.
+
+UN SECOND AJOUT, `relayTopic.evenement` (docs/reseau.md, lot 3 — la
+demande à ses amis). Tout ce que l'app publie jusqu'ici est ÉPHÉMÈRE :
+ça n'atteint que qui écoute au même instant. Une demande à un ami doit
+au contraire l'ATTENDRE — il ouvrira l'app dans une heure ou demain.
+Il faut donc pouvoir signer un événement ORDINAIRE (gardé par le
+relais), avec le kind et les étiquettes qu'on choisit. La bibliothèque
+sait déjà le faire pour ses annonces ; on expose la même signature,
+avec la même clé de page, sans rien changer à ce qu'elle publie.
+
+  ⑤ en tête de l'objet ocPortage :
+     avant  ocPortage={clients:()=>Rr.clients(),
+     après  ocPortage={evenement:async(k,g,x)=>{let t={kind:k,tags:g,
+              created_at:Mr(),content:x,pubkey:gs},o=await Ne("SHA-256",
+              Q([0,t.pubkey,t.created_at,t.kind,t.tags,t.content]));
+              return{...t,id:ke(o),sig:ke(await Mn.signAsync(o,ds))}},
+              clients:()=>Rr.clients(),
+     → rend l'événement signé (objet), sans l'envoyer : l'appelant le
+       publie où il veut. Aucune connexion de plus, aucun envoi caché.
+
+  Sert d'abord à MESURER (tests/e2e/sonde-boite-relais.mjs) : quels
+  relais gardent un message chiffré et le rendent à une autre
+  connexion, et combien de jours — avant de concevoir quoi que ce soit
+  dessus.
+
+UN TROISIÈME AJOUT, `relayTopic.evenementCle` et `relayTopic.clePublique`
+(docs/propositions/R5-un-seul-moi.md — un seul « moi »). Le dépôt de
+ma copie sur les relais ne peut pas être signé avec la clé de la page :
+elle change à chaque ouverture, et un téléphone neuf doit retrouver le
+dépôt à partir de la seule phrase. Il est donc signé par une clé que
+le moteur tire de la phrase et du numéro de la semaine
+(`engine/moi.js`, cleSemaine) — la bibliothèque signe, elle ne la
+garde pas.
+
+  ⑥ en tête de l'objet ocPortage, avant evenement :
+     après  ocPortage={evenementCle:async(sk,k,g,x)=>{let t={kind:k,
+              tags:g,created_at:Mr(),content:x,pubkey:ke(Mn.getPublicKey(sk))},
+              o=await Ne("SHA-256",Q([0,t.pubkey,t.created_at,t.kind,
+              t.tags,t.content]));return{...t,id:ke(o),
+              sig:ke(await Mn.signAsync(o,sk))}},
+              clePublique:sk=>ke(Mn.getPublicKey(sk)),evenement:…
+     → la même signature qu'⑤, avec la clé qu'on lui tend (32 octets),
+       et la clé publique qui en sort — c'est elle qu'on demande aux
+       relais (`authors`) pour relire un dépôt. Rien n'est gardé.
+
+  Signature vérifiée hors de la bibliothèque (BIP-340, recalcul de
+  l'identifiant NIP-01) avant livraison ; gardé par
+  tests/e2e/e2e-moi.mjs.
+
+À la prochaine mise à jour d'une lib : remplacer le fichier, sa licence
+si besoin, et l'empreinte ci-dessus dans le même commit.
